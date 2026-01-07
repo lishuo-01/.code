@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "msedge", // 改用兼容版类型，避免pwa-msedge报错
+            "name": "测试Edge调试",
+            "request": "launch",
+            "url": "file:///${workspaceFolder}/test.html", // 直接加载本地test.html
+            "webRoot": "${workspaceFolder}",
+            "presentation": {
+                "hidden": false
+            }
+        }
+    ]
+}

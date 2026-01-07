@@ -1,0 +1,28 @@
+----------------------打开终端的虚拟环境  (影响环境配置，里面安装有什么库)   ---------------------
+
+& "F:\pycharm2025\.code\py code\爬虫系列\学生作业系列\学生作业系列虚拟环境\Scripts\Activate.ps1"
+
+& "F:\pycharm2025\.code\py code\鼠标操作系列\鼠标操作系列虚拟环境\Scripts\Activate.ps1"
+
+& "F:\pycharm2025\.code\py code\数值计算\数值计算虚拟环境\Scripts\Activate.ps1"
+
+
+
+
+----------------解释器的虚拟环境路径！！！！（重要！！！直接影响代码运行）--------------------
+
+F:\pycharm2025\.code\py code\爬虫系列\学生作业系列\学生作业系列虚拟环境\Scripts\python.exe
+
+F:\pycharm2025\.code\py code\鼠标操作系列\鼠标操作系列虚拟环境\Scripts\python.exe
+
+F:\pycharm2025\.code\py code\数值计算\数值计算虚拟环境\Scripts\python.exe
+
+
+
+
+
+-----------------退出 终端 虚拟环境-----------------
+deactivate
+
+
+
