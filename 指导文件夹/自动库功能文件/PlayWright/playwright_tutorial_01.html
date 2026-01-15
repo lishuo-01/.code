@@ -1,0 +1,378 @@
+<!DOCTYPE html><html><head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/_assets/images/logo.png">
+
+  <script src="https://hm.baidu.com/hm.js?a4ec8a546e0c01d7963a342150c0b447"></script><script src="/_cfg/menus/playwright.js"></script>
+  <script>
+    function loadLocal(url) {
+        const fallback = document.createElement('script');
+        fallback.src = url;
+        fallback.async = false; 
+        document.head.appendChild(fallback);
+    }
+  </script>
+  
+  <link rel="stylesheet" href="/_assets/libs/highlight/highlight.min.css">
+  <script src="/_assets/libs/highlight/highlight.min.js"></script>
+  
+  <script src="/_assets/libs/highlight/highlight-line-numbers.min.js"></script><style type="text/css">.hljs-ln{border-collapse:collapse}.hljs-ln td{padding:0}.hljs-ln-n:before{content:attr(data-line-number)}</style>
+
+  
+  <link rel="stylesheet" href="/_assets/libs/hydocs/hydocs.css">
+  <script src="/_assets/libs/hydocs/doc-3c.js"></script>
+<title>快速上手 - 白月黑羽</title></head>
+
+<body>
+    
+    <nav id="top-nav" style="background-color: rgb(224, 242, 254);">
+      <img class="mobile-only menu-icon" src="/_assets/images/menu.png" onclick="toggleLeftSideBar()">
+
+      <div class="logo-area">
+        <a href="/" class="menu-icon">
+          <img class="menu-icon rounded-img" src="/_assets/images/logo.png">
+        </a>
+        <a href="/" class="pc-only site-name">白月黑羽</a>
+        
+      </div>
+
+      <img class="mobile-only menu-icon" src="/_assets/images/toc.png" onclick="toggleTOC()">
+
+      <div id="nav-topics" class="pc-only"><a href="/py/lang/basic/01/">Python基础</a>
+<a href="/py/lang/extra/file_dir/">Python进阶</a>
+<a href="/py/qt/qt_01/">Qt图形界面</a>
+<a href="/py/django/01/">Django</a>
+<a href="/auto/selenium/01/">自动化测试</a>
+<a href="/etc/loadtest/hyload/01/">性能测试</a>
+<a href="/web/js/01/">JS语言</a>
+<a href="/ai/usecases/autotest/">AI应用</a></div>
+    </nav>
+
+    <main>
+
+      <!-- 左侧菜单栏 -->
+      <aside id="left-side-bar" class="mobile-hide">
+        <div id="left-menu-container">
+        <ul class="left-menu"><li class="expanded"><span class="folder">playwright 教程</span><ul><li class="active"><a href="/etc/playwright/01/">快速上手</a></li><li><a href="/etc/playwright/02/">CSS选择器 定位方法</a></li><li><a href="/etc/playwright/03/">Xpath/Role/视觉 定位方法</a></li><li><a href="/etc/playwright/04/">界面操作</a></li><li><a href="/etc/playwright/05/">frame/tab 切换，一些技巧</a></li></ul></li></ul></div>
+      </aside>
+
+      <!-- 主体内容 -->
+      <section id="main-content">
+
+
+<h1 id="doc-title">快速上手</h1>
+<p><a href="https://www.bilibili.com/video/BV1Gw411N73T" target="_blank">点击这里，边看视频讲解，边学习以下内容</a></p>
+<h2 data-original-text="原理" id="h_0">原理<a href="#h_0" class="heading-anchor">🏷️</a></h2>
+<p><code>Playwright</code>  是微软开发的  <code>Web应用</code>  的  <code>自动化测试框架</code> 。</p>
+<p>它和另外一个 web自动化框架  <code>Selenium</code>  有 什么区别呢？</p>
+<br>
+<p>区别一：</p>
+<p>Selenium 只提供了 Web 自动化功能， 如果你要做自动化测试，需要结合其它自动化测试框架</p>
+<p>而 Playwright 是面向自动化测试的，除了Web自动化功能，它也包含了自动化测试的功能框架；</p>
+<!-- 包括指定产生测试报告 -->
+<br>
+<p>区别二：</p>
+<p>两者的自动化原理有些差别，如下图所示，详见视频讲解</p>
+<img src="https://www.byhy.net/cdn2/imgs/api/tut_20231105181519_81.png" loading="lazy">
+<!-- 强烈建议选学习Selenium，它仍然是目前最流行的web自动化框架，得到各浏览器强力官方支持
+
+ 而且很多web自动化的基础知识，selenium已经讲过，这里就不重复讲了，
+
+ 比如：F12 查看元素，冻结界面查找，css 定位语法，xpath定位语法 -->
+<h2 data-original-text="安装" id="h_1">安装<a href="#h_1" class="heading-anchor">🏷️</a></h2>
+<p>Playwright 也支持多种语言开发，比如 JavaScript/TypeScript， Python， Java， C#</p>
+<!-- 从我的学员来看，国内做web自动化的，大多数 还是更熟悉 Python 语言 -->
+<p>本教程 使用的是 Python语言</p>
+<h3 data-original-text="安装 playwright 客户端库" id="h_2">安装 playwright 客户端库<a href="#h_2" class="heading-anchor">🏷️</a></h3>
+<p>执行  <code>pip install playwright</code></p>
+<pre style="position: relative;"><code class="language-shell hljs" data-highlighted="yes">Collecting playwright
+  Downloading playwright-1.39.0-py3-none-win_amd64.whl (29.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.2/29.2 MB 238.5 kB/s eta 0:00:00
+Collecting greenlet==3.0.0 (from playwright)
+  Downloading greenlet-3.0.0-cp311-cp311-win_amd64.whl (288 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 288.2/288.2 kB 378.1 kB/s eta 0:00:00
+Collecting pyee==11.0.1 (from playwright)
+  Downloading pyee-11.0.1-py3-none-any.whl (15 kB)
+Collecting typing-extensions (from pyee==11.0.1-&gt;playwright)
+  Downloading typing_extensions-4.8.0-py3-none-any.whl (31 kB)
+Installing collected packages: typing-extensions, greenlet, pyee, playwright
+ 
+Successfully installed greenlet-3.0.0 playwright-1.39.0 pyee-11.0.1 typing-extensions-4.8.0
+</code><button class="code-block-copy-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"></path></svg></button></pre>
+<h3 data-original-text="安装 浏览器" id="h_3">安装 浏览器<a href="#h_3" class="heading-anchor">🏷️</a></h3>
+<p>playwright 这个项目默认使用自己编译好的几种浏览器，比如  <code>chromium， firefox， webkit</code></p>
+<p>这些浏览器是通过各自的开源项目编译出来的。</p>
+<p>和我们下载安装的  <code>Chrome，Firefox，Safri</code> 这些品牌浏览器（stock browser）的区别，<a href="https://stackoverflow.com/q/62184117/2602410" target="_blank">请看这里</a></p>
+<br>
+<p>playwright 每个版本都绑定 自编译浏览器的某个版本， 可以通过 <a href="https://playwright.dev/python/docs/release-notes" target="_blank">官方Release Note</a> 看到对应关系</p>
+<br>
+<!-- 综上所述，安装或者更新了playwright ， 通常也需要我们下载更新这些浏览器 -->
+<p>安装很简单，执行  <code>playwright install</code> 即可，</p>
+<p>会出现如下浏览器下载界面</p>
+<pre style="position: relative;"><code data-highlighted="yes" class="hljs language-bash">Downloading Chromium 119.0.6045.9 (playwright build v1084) from https://playwright.azureedge.net/builds/chromium/1084/chromium-win64.zip
+120.8 Mb [====================] 100% 0.0s
+Chromium 119.0.6045.9 (playwright build v1084) downloaded to C:\Users\jcyrs\AppData\Local\ms-playwright\chromium-1084
+Downloading FFMPEG playwright build v1009 from https://playwright.azureedge.net/builds/ffmpeg/1009/ffmpeg-win64.zip
+1.4 Mb [====================] 100% 0.0s
+FFMPEG playwright build v1009 downloaded to C:\Users\jcyrs\AppData\Local\ms-playwright\ffmpeg-1009
+Downloading Firefox 118.0.1 (playwright build v1425) from https://playwright.azureedge.net/builds/firefox/1425/firefox-win64.zip
+80 Mb [====================] 100% 0.0s
+Firefox 118.0.1 (playwright build v1425) downloaded to C:\Users\jcyrs\AppData\Local\ms-playwright\firefox-1425
+Downloading Webkit 17.4 (playwright build v1921) from https://playwright.azureedge.net/builds/webkit/1921/webkit-win64.zip
+44.5 Mb [====================] 100% 0.0s
+Webkit 17.4 (playwright build v1921) downloaded to C:\Users\jcyrs\AppData\Local\ms-playwright\webkit-1921
+</code><button class="code-block-copy-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"></path></svg></button></pre>
+<br>
+<p>如果你只需要自动化一种浏览器，可以在参数中指定，比如 <code>playwright install chromium</code>。</p>
+<div class="admonition"><div class="admonition-title">👓 注意</div><div class="admonition-body">
+<p>playwright 也可以自动化 已经安装好的品牌浏览器，比如Chrome, Edge, Firefox等，后文会有讲解</p>
+</div></div>
+<br>
+<p>品牌浏览器往往会自动更新，如果使用Selenium自动化，就需要不断下载新的驱动。</p>
+<p>playwright使用自编译浏览器不会自动更新，从而避免驱动和浏览器不匹配的问题。</p>
+<p>当然，如果你只是想测试和品牌浏览器的兼容性，就无需上述下载了。</p>
+<h2 data-original-text="简单示例" id="h_4">简单示例<a href="#h_4" class="heading-anchor">🏷️</a></h2>
+<p>对照下面这段代码，观看视频讲解</p>
+<pre style="position: relative;"><code class="language-py hljs language-python" data-highlighted="yes"><span class="hljs-keyword">from</span> playwright.sync_api <span class="hljs-keyword">import</span> sync_playwright
+
+<span class="hljs-built_in">input</span>(<span class="hljs-string">'1....'</span>)
+<span class="hljs-comment"># 启动 playwright driver 进程</span>
+p = sync_playwright().start()
+
+<span class="hljs-built_in">input</span>(<span class="hljs-string">'2....'</span>)
+<span class="hljs-comment"># 启动浏览器，返回 Browser 类型对象</span>
+browser = p.chromium.launch(headless=<span class="hljs-literal">False</span>)
+
+<span class="hljs-comment"># 创建新页面，返回 Page 类型对象</span>
+page = browser.new_page()
+page.goto(<span class="hljs-string">"https://www.byhy.net/cdn2/files/selenium/stock1.html"</span>)
+<span class="hljs-built_in">print</span>(page.title()) <span class="hljs-comment"># 打印网页标题栏</span>
+
+<span class="hljs-comment"># 输入通讯，点击查询。这是定位与操作，是自动化重点，后文详细讲解</span>
+page.locator(<span class="hljs-string">'#kw'</span>).fill(<span class="hljs-string">'通讯'</span>)  <span class="hljs-comment"># 输入通讯</span>
+page.locator(<span class="hljs-string">'#go'</span>).click()      <span class="hljs-comment"># 点击查询</span>
+
+<span class="hljs-comment"># 打印所有搜索内容</span>
+lcs = page.locator(<span class="hljs-string">".result-item"</span>).<span class="hljs-built_in">all</span>()
+<span class="hljs-keyword">for</span> lc <span class="hljs-keyword">in</span> lcs:
+    <span class="hljs-built_in">print</span>(lc.inner_text())
+
+<span class="hljs-built_in">input</span>(<span class="hljs-string">'3....'</span>)
+<span class="hljs-comment"># 关闭浏览器</span>
+browser.close()
+<span class="hljs-built_in">input</span>(<span class="hljs-string">'4....'</span>)
+<span class="hljs-comment"># 关闭 playwright driver 进程</span>
+p.stop()
+</code><button class="code-block-copy-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"></path></svg></button></pre>
+<br>
+<p>可以这样换一种浏览器，</p>
+<pre style="position: relative;"><code class="language-py hljs language-python" data-highlighted="yes"><span class="hljs-comment"># 启动firefox浏览器</span>
+browser = p.firefox.launch(headless=<span class="hljs-literal">False</span>)
+
+<span class="hljs-comment"># 启动webkit浏览器</span>
+browser = p.webkit.launch(headless=<span class="hljs-literal">False</span>)
+</code><button class="code-block-copy-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"></path></svg></button></pre>
+<br>
+<p>可以通过参数 <code>executable_path</code> 指定使用安装的其它浏览器</p>
+<pre style="position: relative;"><code class="language-py hljs language-python" data-highlighted="yes"><span class="hljs-comment"># 加上 executable_path参数</span>
+browser = p.chromium.launch(headless=<span class="hljs-literal">False</span>,
+  executable_path=<span class="hljs-string">'c:\Program Files\Google\Chrome\Application\chrome.exe'</span>)
+</code><button class="code-block-copy-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"></path></svg></button></pre>
+<br>
+<p>可以使用  <code>with as</code>  会话管理，我们的代码简化，不需要调用  <code>start()</code>   和  <code>stop()</code></p>
+<pre style="position: relative;"><code class="language-py hljs language-python" data-highlighted="yes"><span class="hljs-keyword">from</span> playwright.sync_api <span class="hljs-keyword">import</span> sync_playwright
+
+<span class="hljs-keyword">with</span> sync_playwright() <span class="hljs-keyword">as</span> p:
+    browser = p.chromium.launch(headless=<span class="hljs-literal">False</span>)
+    page = browser.new_page()
+    page.goto(<span class="hljs-string">"https://www.byhy.net/cdn2/files/selenium/stock1.html"</span>)
+    <span class="hljs-built_in">print</span>(page.title())
+    page.locator(<span class="hljs-string">'#kw'</span>).fill(<span class="hljs-string">'通讯\n'</span>)
+    page.locator(<span class="hljs-string">'#go'</span>).click()
+    <span class="hljs-comment"># 打印所有搜索内容</span>
+    lcs = page.locator(<span class="hljs-string">".result-item"</span>).<span class="hljs-built_in">all</span>()
+    <span class="hljs-keyword">for</span> lc <span class="hljs-keyword">in</span> lcs:
+        <span class="hljs-built_in">print</span>(lc.inner_text())
+    browser.close()
+</code><button class="code-block-copy-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"></path></svg></button></pre>
+<h2 data-original-text="界面等待" id="h_5">界面等待<a href="#h_5" class="heading-anchor">🏷️</a></h2>
+<p>上面的代码，大家发现不能打印出股票搜索的结果，</p>
+<p>原因是：点击查询后，立即就去检查搜索结果了，这时，界面上还没有呈现结果，所以返回的是空结果</p>
+<p>需要等待一段时间，比如2秒。</p>
+<br>
+<p>但是目前，我们不能在Playwright中使用 time.sleep 进行等待。</p>
+<p>因为Playwright底层使用的是异步的python库进行各种事件处理，time.sleep 会破坏异步框架的处理逻辑。</p>
+<p>可以使用 Page 对象的  <code>wait_for_timeout</code> 方法达到等待效果，单位是 <code>毫秒</code></p>
+<pre style="position: relative;"><code class="language-py hljs language-python" data-highlighted="yes">page.wait_for_timeout(<span class="hljs-number">1000</span>)
+</code><button class="code-block-copy-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"></path></svg></button></pre>
+<h2 data-original-text="自动化代码助手" id="h_6">自动化代码助手<a href="#h_6" class="heading-anchor">🏷️</a></h2>
+<p>Playwright 内置了 <code>代码助手</code> 的功能，可以帮我们产生 自动化代码</p>
+<p>输入如下命令，即可启动代码助手</p>
+<pre style="position: relative;"><code class="language-cmd">playwright codegen
+</code><button class="code-block-copy-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"></path></svg></button></pre>
+<br>
+<p>注意这个只能作为助手，它主要是记录人对页面的输入。</p>
+<p>并不能取代人自己写代码，特别是那些  <code>获取页面上信息</code>  的代码</p>
+<p>比如，这个打印标题栏，就没法自动化生成</p>
+<pre style="position: relative;"><code class="language-py hljs language-python" data-highlighted="yes"><span class="hljs-built_in">print</span>(page.title())
+</code><button class="code-block-copy-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"></path></svg></button></pre>
+<br>
+<p>还有这些，获取所有搜索内容 的代码</p>
+<pre style="position: relative;"><code class="language-py hljs language-python" data-highlighted="yes"><span class="hljs-comment"># 打印所有搜索内容</span>
+lcs = page.locator(<span class="hljs-string">".result-item"</span>).<span class="hljs-built_in">all</span>()
+<span class="hljs-keyword">for</span> lc <span class="hljs-keyword">in</span> lcs:
+    <span class="hljs-built_in">print</span>(lc.inner_text())
+</code><button class="code-block-copy-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"></path></svg></button></pre>
+<h2 data-original-text="跟踪功能" id="h_7">跟踪功能<a href="#h_7" class="heading-anchor">🏷️</a></h2>
+<p>Playwright 有个特色功能： 跟踪（tracing）</p>
+<p>启用跟踪功能后， 可以在执行自动化后，通过记录的跟踪数据文件， 回看自动化过程中的每个细节。</p>
+<br>
+<p>下面的的代码进行了自动化搜索股票，并打开跟踪功能，保存 跟踪数据文件 为  <code>trace.zip</code>。</p>
+<pre style="position: relative;"><code class="language-py hljs language-python" data-highlighted="yes"><span class="hljs-keyword">from</span> playwright.sync_api <span class="hljs-keyword">import</span> sync_playwright
+
+p = sync_playwright().start()
+browser = p.chromium.launch(headless=<span class="hljs-literal">False</span>)
+
+<span class="hljs-comment"># 创建 BrowserContext对象</span>
+context = browser.new_context()
+<span class="hljs-comment"># 启动跟踪功能</span>
+context.tracing.start(snapshots=<span class="hljs-literal">True</span>, sources=<span class="hljs-literal">True</span>, screenshots=<span class="hljs-literal">True</span>)
+
+page = context.new_page()
+page.goto(<span class="hljs-string">"https://www.byhy.net/cdn2/files/selenium/stock1.html"</span>)
+
+<span class="hljs-comment"># 搜索名称中包含 通讯 的股票</span>
+page.locator(<span class="hljs-string">'#kw'</span>).fill(<span class="hljs-string">'通讯'</span>) 
+page.locator(<span class="hljs-string">'#go'</span>).click()
+
+page.wait_for_timeout(<span class="hljs-number">1000</span>) <span class="hljs-comment"># 等待1秒</span>
+
+lcs = page.locator(<span class="hljs-string">".result-item"</span>).<span class="hljs-built_in">all</span>()
+<span class="hljs-keyword">for</span> lc <span class="hljs-keyword">in</span> lcs:
+    <span class="hljs-built_in">print</span>(lc.inner_text())
+
+<span class="hljs-comment"># 搜索名称中包含 软件 的股票</span>
+page.locator(<span class="hljs-string">'#kw'</span>).fill(<span class="hljs-string">'软件'</span>)  
+page.locator(<span class="hljs-string">'#go'</span>).click()    
+
+page.wait_for_timeout(<span class="hljs-number">1000</span>) <span class="hljs-comment"># 等待1秒</span>
+
+lcs = page.locator(<span class="hljs-string">".result-item"</span>).<span class="hljs-built_in">all</span>()
+<span class="hljs-keyword">for</span> lc <span class="hljs-keyword">in</span> lcs:
+    <span class="hljs-built_in">print</span>(lc.inner_text())
+
+<span class="hljs-comment"># 结束跟踪</span>
+context.tracing.stop(path=<span class="hljs-string">"trace.zip"</span>)
+
+browser.close()
+p.stop()
+</code><button class="code-block-copy-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"></path></svg></button></pre>
+<br>
+<p>执行完以后，我们发现，当前工作目录下面多了 trace.zip 这个跟踪数据文件。</p>
+<p>怎么查看这个跟踪文件呢？有2种方法：</p>
+<ul>
+<li>
+<p>直接访问 <a href="https://trace.playwright.dev/" target="_blank">trace.playwright.dev</a> 这个网站，上传 跟踪文件</p>
+</li>
+<li>
+<p>执行命令  <code>playwright show-trace trace.zip</code></p>
+</li>
+</ul>
+<!-- 比如我这里就是 c:\Python\venvs\xyq\Scripts\playwright.exe show-trace trace.zip -->
+<p>具体查看内容，参考视频讲解。</p>
+<br>
+<p>这个功能对自动化测试特别有用。</p>
+<p>测试结束后，对有疑问的测试用例的执行过程，可以详细的查看具体信息。</p>
+<div style="margin:3rem 0;padding: 2rem 0;background-color: #fffcf6;font-size: 18px;">
+<div class="text-center" style="color: #475967;border-bottom: none;">
+    您需要高效学习，找工作？ <a href="/adv/vipcourse/" target="_blank">点击这里 白月黑羽实战班</a>
+</div>
+<br>
+<div class="text-center" style="border-bottom: none;">
+    <a href="https://www.bilibili.com/read/readlist/rl416500" target="_blank">点击查看学员就业情况</a>
+</div>  
+</div>
+
+
+
+      </section>
+
+      <!-- 右侧目录栏 -->
+      <div id="table-of-contents" class="mobile-hide"><h2 class="toc-header">本 文 目 录</h2><ul style="list-style: none; padding-left: 0px;"><li><a href="#h_0" style="padding-left: 20px;">原理</a></li><li><a href="#h_1" style="padding-left: 20px;">安装</a></li><li><a href="#h_2" style="padding-left: 40px;">安装 playwright 客户端库</a></li><li><a href="#h_3" style="padding-left: 40px;">安装 浏览器</a></li><li><a href="#h_4" style="padding-left: 20px;">简单示例</a></li><li><a href="#h_5" style="padding-left: 20px;">界面等待</a></li><li><a href="#h_6" style="padding-left: 20px;">自动化代码助手</a></li><li><a href="#h_7" style="padding-left: 20px;">跟踪功能</a></li></ul></div>
+
+      <a id="back-to-top" href="#" title="回到顶部" class="mobile-only">↑</a>
+
+    </main> 
+
+    <footer id="footer">
+      <div id="footer-pre-next-page" class=""><a href="/etc/playwright/02/" class="next-page">
+              <span style="font-size:.7rem">下一页</span>
+              <span>CSS选择器 定位方法</span>
+            </a></div>
+      <div id="footer-copyright">
+    <div class="md-copyright">
+
+      <div class="md-copyright__highlight">
+        Copyright © 2019 - 2026 白月黑羽
+      </div>  
+
+    </div>
+    <a href="https://beian.miit.gov.cn/" style="margin: 0 .5rem;">  苏ICP备18038071号-3 </a>  
+    <a href="/adv/vipcourse/" target="_blank" style="margin: 0 .5rem;">咨询我们</a>       
+  </div>
+    </footer>
+
+    
+    <script>
+var global_cfg = {
+    顶部导航栏: {    
+        背景色 : "#e0f2fe",
+        主题列表 : [
+            ["Python基础",   "/py/lang/basic/01/",],
+            ["Python进阶",   "/py/lang/extra/file_dir/"],
+            ["Qt图形界面",    "/py/qt/qt_01/"],
+            ["Django",       "/py/django/01/"],
+            ["自动化测试",    "/auto/selenium/01/"],
+            ["性能测试",      "/etc/loadtest/hyload/01/"],
+            ["JS语言",       "/web/js/01/"],
+            ["AI应用",       "/ai/usecases/autotest/"],
+        ]
+    }
+};
+
+
+// 顶部导航栏.背景色
+document.getElementById('top-nav').style.backgroundColor = global_cfg.顶部导航栏.背景色; 
+
+// 顶部导航栏.主题列表
+document.getElementById('nav-topics').innerHTML = global_cfg.顶部导航栏.主题列表
+      .map(([name, link]) => `<a href="${link}">${name}</a>`).join('\n');
+
+    
+    </script>
+    
+    <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?a4ec8a546e0c01d7963a342150c0b447";
+      var s = document.getElementsByTagName("script")[0]; 
+      s.parentNode.insertBefore(hm, s);
+    })();
+    </script>
+
+
+
+</body></html>

@@ -1,17 +1,45 @@
 #include <iostream>
 #include <windows.h> // system("pause") 需要这个头文件
+using namespace std;
+
+//函数重载需要函数都在同一个作用域下
+void func()
+{
+	cout << "func 的调用！" << endl;
+}
+void func(int a)
+{
+	cout << "func (int a) 的调用！" << endl;
+}
+void func(double a)
+{
+	cout << "func (double a)的调用！" << endl;
+}
+void func(int a ,double b)
+{
+	cout << "func (int a ,double b) 的调用！" << endl;
+}
+void func(double a ,int b)
+{
+	cout << "func (double a ,int b)的调用！" << endl;
+}
+
+//函数返回值不可以作为函数重载条件
+//int func(double a, int b)
+//{
+//	cout << "func (double a ,int b)的调用！" << endl;
+//}
+
 
 int main() {
-    // 解决外部窗口中文乱码
-    system("chcp 65001"); 
 
-    std::cout << "1秒后开始打印坐标（按回车键结束程序）..." << std::endl;
-    
-    // ... 这里写你的逻辑 ...
+	func();
+	func(10);
+	func(3.14);
+	func(10,3.14);
+	func(3.14 , 10);
+	
+	system("pause");
 
-    // --- 关键一步：让窗口停住 ---
-    std::cout << "程序运行完毕，按任意键关闭窗口..." << std::endl;
-    system("pause"); 
-
-    return 0;
+	return 0;
 }
