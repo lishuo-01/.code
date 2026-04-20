@@ -1,0 +1,33 @@
+# ========== 目录跳转（必背） ==========
+cd build      # 进入 build 文件夹
+cd ..         # 返回上一级
+dir           # 查看当前文件夹里的文件
+
+# ========== CMake 标准编译流程（必背） ==========
+cmake ..               # 第一次生成工程
+cmake --build . --config Release  # 编译代码
+.\Release\main.exe     # 运行程序
+
+# ========== 代码修改后 快速重新编译 ==========
+cmake --build . --config Release; .\Release\main.exe
+
+# ========== 清空编译缓存（报错/改配置时用） ==========
+cd ..
+rm -r build
+mkdir build
+cd build
+cmake ..
+cmake --build . --config Release
+.\Release\main.exe
+
+
+
+
+
+
+.\build\Release\main.exe .\config.json
+
+mkdir build
+cd build
+cmake ..
+cmake --build . --config Release
